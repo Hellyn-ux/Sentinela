@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./Dashboard.css";
+import Mapa from "./Mapa";
 
-function Dashboard() {
+function Dashboard({ usuario, sair }) {
   const [paginaAtiva, setPaginaAtiva] = useState("Painel principal");
 
   
@@ -29,8 +30,8 @@ function Dashboard() {
     tipo: "Alagamento",
     gravidade: "baixo",
     descricao: "",
-    x: null,
-    y: null,
+    lat: null,
+    lng: null,
   };
   const [form, setForm] = useState(formInicial);
   const [editandoId, setEditandoId] = useState(null); // null = novo ponto
@@ -69,11 +70,8 @@ function Dashboard() {
   }
 
   
-  function escolherLocal(e) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    setForm({ ...form, x, y });
+  function escolherLocal(lat, lng) {
+    setForm((atual) => ({ ...atual, lat, lng }));
   }
 
   function salvarPonto(e) {
@@ -83,7 +81,7 @@ function Dashboard() {
       setErro("Informe um título para o ponto de risco.");
       return;
     }
-    if (form.x === null) {
+    if (typeof form.lat !== "number") {
       setErro("Clique no mini mapa para marcar a localização.");
       return;
     }
@@ -104,6 +102,8 @@ function Dashboard() {
   }
  
 
+  const pontosNoMapa = pontos.filter((p) => typeof p.lat === "number");
+
   const opcoes = [
     { nome: "Cadastrar ponto de risco" },
     { nome: "Denunciar" },
@@ -122,14 +122,17 @@ function Dashboard() {
 
       
       <header className="header">
-        <div className="logo">
+        <div
+          className="logo"
+          onClick={() => setPaginaAtiva("Painel principal")}
+          style={{ cursor: "pointer" }}
+        >
           <h2>Sentinela</h2>
-
         </div>
 
         <div className="usuario">
           <span className="usuario-icone">👤</span>
-          <span>Usuário</span>
+          <span>{usuario?.nome || "Usuário"}</span>
         </div>
       </header>
 
@@ -150,14 +153,9 @@ function Dashboard() {
             </button>
           ))}
         </nav>
-
-        <button
-          className="menu-item sair"
-          onClick={() => window.location.href = "/"}
-        >
-          
-          Sair
-        </button>
+<button className="menu-item sair" onClick={sair}>
+  Sair
+</button>
 
       </aside>
 
@@ -180,37 +178,12 @@ function Dashboard() {
         {paginaAtiva === "Painel principal" ||
         paginaAtiva === "Mapa de riscos" ? (
           <section className="mapa">
-
-            <div className="mapa-placeholder">
-              <h2>Mapa de riscos</h2>
-              <p>
-                Visualize os pontos de risco cadastrados na cidade.
-              </p>
-            </div>
-
-         
-            {pontos.map((ponto) => (
-              <div
-                key={ponto.id}
-                className={`ponto-risco ${ponto.gravidade}`}
-                style={{ left: `${ponto.x}%`, top: `${ponto.y}%` }}
-              >
-                <span className="ponto-pin"></span>
-                <div className="ponto-tooltip">
-                  <strong>{ponto.titulo}</strong>
-                  <small>
-                    {ponto.tipo} · risco {ponto.gravidade}
-                  </small>
-                  {ponto.descricao && <p>{ponto.descricao}</p>}
-                </div>
-              </div>
-            ))}
+            <Mapa pontos={pontosNoMapa} />
 
             <div className="legenda">
               <span></span>
               Ponto de risco
             </div>
-
           </section>
         ) : paginaAtiva === "Cadastrar ponto de risco" ? (
          
@@ -362,17 +335,20 @@ function Dashboard() {
               />
             </label>
 
-            <label>
+            <div className="modal-campo">
               Localização (clique no mapa)
-              <div className="modal-mapa" onClick={escolherLocal}>
-                {form.x !== null && (
-                  <span
-                    className={`ponto-pin ${form.gravidade}`}
-                    style={{ left: `${form.x}%`, top: `${form.y}%` }}
-                  ></span>
-                )}
+              <div className="modal-mapa">
+                <Mapa
+                  pontos={[]}
+                  selecionado={
+                    typeof form.lat === "number"
+                      ? { lat: form.lat, lng: form.lng, gravidade: form.gravidade }
+                      : null
+                  }
+                  aoClicar={escolherLocal}
+                />
               </div>
-            </label>
+            </div>
 
             {erro && <p className="modal-erro">{erro}</p>}
 

@@ -1,14 +1,14 @@
-
 import { useState } from "react";
 import "./App.css";
 
+import Inicio from "./components/Inicio";
 import Sinalizacoes from "./components/Sinalizacoes";
 import Cadastro from "./components/Cadastro";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 
 function App() {
-  const [tela, setTela] = useState("login");
+  const [tela, setTela] = useState("inicio");
   const [usuario, setUsuario] = useState(null);
 
   function aoEntrar(dadosUsuario) {
@@ -18,7 +18,11 @@ function App() {
 
   function sair() {
     setUsuario(null);
-    setTela("login");
+    setTela("inicio");
+  }
+
+  if (tela === "inicio") {
+    return <Inicio irPara={setTela} />;
   }
 
   if (tela === "login") {
