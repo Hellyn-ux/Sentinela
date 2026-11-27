@@ -1,8 +1,11 @@
+
 import { useState } from "react";
 import "./App.css";
+
 import Sinalizacoes from "./components/Sinalizacoes";
 import Cadastro from "./components/Cadastro";
 import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
 
 function App() {
   const [tela, setTela] = useState("login");
@@ -10,7 +13,7 @@ function App() {
 
   function aoEntrar(dadosUsuario) {
     setUsuario(dadosUsuario);
-    setTela("alertas");
+    setTela("dashboard");
   }
 
   function sair() {
@@ -26,17 +29,17 @@ function App() {
     return <Cadastro irPara={setTela} />;
   }
 
-  return (
-    <>
-      {usuario && (
-        <p style={{ padding: "8px 16px" }}>
-          Olá, {usuario.nome}!{" "}
-          <button onClick={sair}>Sair</button>
-        </p>
-      )}
-      <Sinalizacoes irPara={setTela} />
-    </>
-  );
+  if (tela === "dashboard") {
+    return (
+      <Dashboard
+        usuario={usuario}
+        sair={sair}
+        irPara={setTela}
+      />
+    );
+  }
+
+  return <Sinalizacoes irPara={setTela} />;
 }
 
 export default App;

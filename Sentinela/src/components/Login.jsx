@@ -98,8 +98,12 @@ function Login({ irPara, aoEntrar }) {
                 {mensagem}
               </p>
             )}
-
-            <button type="submit" className="botao-cadastro" disabled={enviando}>
+            <button
+              type="submit"
+              className="botao-cadastro"
+              onClick={() => irPara("dashboard")}
+              disabled={enviando}
+            >
               {enviando ? "Entrando..." : "Entrar"}
             </button>
           </form>
