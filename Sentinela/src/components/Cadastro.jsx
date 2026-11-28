@@ -110,10 +110,10 @@ function Cadastro({ irPara }) {
             Entrar
           </a>
           <a
-            href="#"
+            href="../Dashboard.jsx"
             onClick={(e) => {
               e.preventDefault();
-              irPara("alertas");
+              irPara("dashboard");
             }}
           >
             Alertas

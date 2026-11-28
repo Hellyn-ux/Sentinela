@@ -1,0 +1,254 @@
+.ini-pagina {
+  min-height: 100vh;
+  background: #f3f7f4;
+  color: #12301f;
+  font-family: inherit;
+}
+
+/* ---------- Barra superior ---------- */
+.ini-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 5%;
+  background: #052e16;
+}
+
+.ini-logo {
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ini-acoes {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- Botões ---------- */
+.ini-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s, filter 0.2s;
+}
+
+.ini-btn:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.ini-btn-claro {
+  background: transparent;
+  color: #86efac;
+  border: 1px solid #86efac;
+}
+
+.ini-btn-verde {
+  background: #86efac;
+  color: #052e16;
+}
+
+.ini-btn-grande {
+  padding: 14px 30px;
+  font-size: 17px;
+}
+
+/* ---------- Faixa de apresentação ---------- */
+.ini-hero {
+  padding: 60px 5% 90px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(160deg, #052e16, #166534);
+}
+
+.ini-hero h1 {
+  font-size: clamp(28px, 4.5vw, 46px);
+  margin: 0 auto 14px;
+  max-width: 800px;
+}
+
+.ini-hero p {
+  max-width: 620px;
+  margin: 0 auto 28px;
+  font-size: 17px;
+  color: #d1fae5;
+  line-height: 1.5;
+}
+
+/* ---------- Mapa + notícias ---------- */
+.ini-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 22px;
+  padding: 0 5%;
+  margin-top: -50px;
+  align-items: start;
+}
+
+.ini-card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 30px #052e1620;
+}
+
+.ini-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ini-card-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.ini-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.ini-legenda span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ini-legenda i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ini-mapa {
+  height: 520px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #dce5df;
+}
+
+.ini-mapa-leaflet {
+  width: 100%;
+  height: 100%;
+}
+
+/* Mantém o mapa abaixo de qualquer janela por cima */
+.ini-mapa .leaflet-container {
+  z-index: 0;
+}
+
+/* ---------- Notícias ---------- */
+.ini-noticias {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 610px;
+  overflow-y: auto;
+}
+
+.ini-noticia {
+  border: 1px solid #e3ebe6;
+  border-left: 5px solid;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.ini-noticia:hover,
+.ini-noticia.ativa {
+  background: #f3f9f5;
+  box-shadow: 0 4px 12px #052e1614;
+}
+
+.ini-noticia h3 {
+  margin: 8px 0 6px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.ini-noticia p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #4b5f53;
+  line-height: 1.4;
+}
+
+.ini-noticia small {
+  color: #7b8d82;
+}
+
+.ini-selo {
+  display: inline-block;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+/* ---------- Resumo ---------- */
+.ini-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 30px 5% 10px;
+}
+
+.ini-stat {
+  background: white;
+  border-radius: 14px;
+  border-top: 5px solid;
+  padding: 20px;
+  box-shadow: 0 6px 18px #052e1612;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ini-stat strong {
+  font-size: 34px;
+}
+
+.ini-stat span {
+  font-size: 13px;
+  color: #4b5f53;
+}
+
+/* ---------- Rodapé ---------- */
+.ini-rodape {
+  text-align: center;
+  padding: 30px 5%;
+  color: #4b5f53;
+  font-size: 14px;
+}
+
+/* ---------- Celular / tela pequena ---------- */
+@media (max-width: 900px) {
+  .ini-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .ini-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .ini-mapa {
+    height: 380px;
+  }
+
+  .ini-noticias {
+    max-height: none;
+  }
+}
