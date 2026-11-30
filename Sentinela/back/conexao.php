@@ -1,11 +1,12 @@
 <?php
-$host = 'localhost';
-$db   = 'sentinela';
-$user = 'root';
-$pass = '';
+$config = require __DIR__ . '/config.php';
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8mb4", $user, $pass);
+    $pdo = new PDO(
+        "mysql:host={$config['host']};dbname={$config['db']};charset=utf8mb4",
+        $config['user'],
+        $config['pass']
+    );
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (PDOException $e) {
     responder(['erro' => 'Falha na conexão com o banco.'], 500);
