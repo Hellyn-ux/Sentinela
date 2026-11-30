@@ -1,8 +1,8 @@
 <?php
 
 require __DIR__ . '/funcoes.php';
-require __DIR__ . '/conexao.php';
 iniciarApi();
+require __DIR__ . '/conexao.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     responder(['erro' => 'Método não permitido.'], 405);
@@ -46,7 +46,7 @@ try {
         password_hash($dados['senha'], PASSWORD_DEFAULT),
     ]);
 } catch (PDOException $e) {
-    responder(['erro' => 'Erro ao salvar no banco.'], 500);
+    responder(['erro' => 'Erro ao salvar no banco.', 'detalhe' => $e->getMessage()], 500);
 }
 
 responder(['mensagem' => 'Cadastro realizado com sucesso!'], 201);
